@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PQC 時代資安商機回顧 | PQC Security Landscape Review</title>
+<title>PQC 時代資安商機回顧_by BSD</title>
 <style>
 :root{--bg:#0b1220;--card:#121c30;--card2:#17233b;--line:#26344f;--txt:#e8eef8;--muted:#93a4c1;--accent:#4fd1c5;--accent2:#7c9cff;--warn:#f6ad55;--good:#68d391}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -67,6 +67,21 @@ td strong{color:#fff}
 .news-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
 .news-item b{color:var(--accent)}
 .news-date{display:inline-block;background:rgba(124,156,255,.12);color:var(--accent2);border:1px solid rgba(124,156,255,.35);border-radius:999px;padding:1px 10px;font-size:.72rem;margin-right:8px}
+
+.takeaway{position:relative;background:linear-gradient(135deg,rgba(79,209,197,.14),rgba(124,156,255,.12));border:1px solid rgba(79,209,197,.45);border-radius:18px;padding:22px 24px;margin:8px 0 26px;overflow:hidden}
+.takeaway::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 200px at 100% 0%,rgba(79,209,197,.18),transparent 70%);pointer-events:none}
+.takeaway-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:relative}
+.takeaway h2{margin:0;font-size:1.3rem}
+.takeaway .asof{display:inline-flex;align-items:center;gap:8px;background:rgba(11,18,32,.55);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.8rem;color:var(--accent)}
+.takeaway .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(79,209,197,.15);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.takeaway p{position:relative;margin:14px 0 8px;color:#dbe6f5}
+.takeaway ul{position:relative;margin:10px 0 14px 18px;color:#cfd9ea;font-size:.92rem}
+.takeaway li{margin-bottom:6px}
+.takeaway-actions{position:relative;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.takeaway-actions button{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06111f;font-weight:700;border:none}
+.takeaway-actions button:hover{opacity:.9;color:#06111f}
+.updated{font-size:.75rem;color:var(--muted)}
 footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem;text-align:center}
 .nores{text-align:center;color:var(--muted);padding:36px 0;display:none}
 mark{background:var(--accent);color:#06111f;border-radius:3px;padding:0 2px}
@@ -76,7 +91,7 @@ mark{background:var(--accent);color:#06111f;border-radius:3px;padding:0 2px}
 <body>
 <div class="wrap">
 <header>
-<h1>PQC 時代資安商機回顧<span>POST-QUANTUM CRYPTOGRAPHY · SECURITY LANDSCAPE REVIEW</span></h1>
+<h1>PQC 時代資安商機回顧_by BSD<span>POST-QUANTUM CRYPTOGRAPHY · SECURITY LANDSCAPE REVIEW</span></h1>
 <div class="sub">整理日期 2026-12-14（晚間更新）· 新增一週新聞、網通受惠族群與即時股價看板<br>Updated 14 Dec 2026 · Weekly news, networking beneficiaries and live price board</div>
 </header>
 
@@ -98,6 +113,26 @@ mark{background:var(--accent);color:#06111f;border-radius:3px;padding:0 2px}
 
 <!-- OVERVIEW -->
 <section class="section on" id="overview">
+
+<div class="takeaway" id="weeklyTakeaway">
+<div class="takeaway-head">
+<div>
+<h2>本週投資重點<small style="color:var(--accent2);font-size:.82rem">WEEKLY TAKEAWAY</small></h2>
+</div>
+<div class="asof"><span class="dot"></span><span id="takeawayDate">As of —</span></div>
+</div>
+<p><strong>PQC 由中長期技術題材，正式轉為法規驅動的剛性換機需求。</strong> NSA 加速推動 CNSA 2.0 後，資金先流入美股資安龍頭，再外溢至台股網通與資安供應鏈，形成跨市場族群輪動。</p>
+<ul>
+<li>美股資安股 12 月 3 日大漲，IonQ 漲逾 20%，Palo Alto、CrowdStrike、Cloudflare 同步走強。</li>
+<li>台股 12 月 14 日補漲，力旺、普鴻、全景軟體、立端漲停，智邦、合勤控大漲 7%。</li>
+<li>受惠主軸從防火牆平台，擴散至量子安全網通、資安軟體服務與硬體安全晶片。</li>
+<li>短線評價已墊高，須觀察 2027 年美國採購規範與台廠 design win 是否轉為實際營收。</li>
+</ul>
+<div class="takeaway-actions">
+<button id="refreshTakeaway">更新日期 / Refresh</button>
+<span class="updated" id="takeawayUpdated">Last updated: —</span>
+</div>
+</div>
 <h2>PQC 遷移的三個核心事實<small>THREE CORE FACTS OF THE PQC TRANSITION</small></h2>
 <div class="grid">
 <div class="card"><h4>AI 加速破解風險</h4><div class="en">AI Accelerates Decryption Risk</div><p>AI 加速密碼分析，加上美國 NSA 敦促國安系統立即轉向新加密，PQC 遷移已從技術議題升格為法規驅動的剛性需求。</p></div>
@@ -258,6 +293,17 @@ document.getElementById('expandAll').addEventListener('click',()=>{
 document.getElementById('collapseAll').addEventListener('click',()=>{
   document.querySelectorAll('.card p').forEach(p=>p.style.display='none');
 });
+
+function updateTakeawayDate(){
+  const now=new Date();
+  const opts={year:'numeric',month:'short',day:'numeric'};
+  const d=now.toLocaleDateString('en-GB',opts);
+  const t=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('takeawayDate').textContent='As of '+d;
+  document.getElementById('takeawayUpdated').textContent='Last updated: '+d+' '+t;
+}
+document.getElementById('refreshTakeaway').addEventListener('click',updateTakeawayDate);
+updateTakeawayDate();
 </script>
 </body>
 </html>
