@@ -53,6 +53,20 @@ td strong{color:#fff}
 .arrow{color:var(--muted);font-size:1.3rem}
 .note{background:rgba(246,173,85,.08);border-left:4px solid var(--warn);padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0;font-size:.9rem;color:#e7d9c4}
 .badge-row{margin:8px 0 18px}
+
+.price-card{display:block;text-decoration:none;color:inherit;background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:14px;padding:16px;transition:.25s}
+.price-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.3)}
+.price-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.price-name{font-weight:700;font-size:.95rem}
+.price-ticker{color:var(--muted);font-size:.75rem;margin-top:2px}
+.price-val{font-size:1.3rem;font-weight:800;margin-top:12px;letter-spacing:.3px}
+.price-chg{font-size:.85rem;font-weight:700;margin-top:2px}
+.up{color:var(--good)}.down{color:#fc8181}
+.price-src{display:block;margin-top:10px;font-size:.72rem;color:var(--accent2);text-decoration:none}
+.price-src:hover{text-decoration:underline}
+.news-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.news-item b{color:var(--accent)}
+.news-date{display:inline-block;background:rgba(124,156,255,.12);color:var(--accent2);border:1px solid rgba(124,156,255,.35);border-radius:999px;padding:1px 10px;font-size:.72rem;margin-right:8px}
 footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem;text-align:center}
 .nores{text-align:center;color:var(--muted);padding:36px 0;display:none}
 mark{background:var(--accent);color:#06111f;border-radius:3px;padding:0 2px}
@@ -63,7 +77,7 @@ mark{background:var(--accent);color:#06111f;border-radius:3px;padding:0 2px}
 <div class="wrap">
 <header>
 <h1>PQC 時代資安商機回顧<span>POST-QUANTUM CRYPTOGRAPHY · SECURITY LANDSCAPE REVIEW</span></h1>
-<div class="sub">整理日期 2026-12-14 · 涵蓋 HNDL 風險、受惠廠商與硬體安全晶片深入分析<br>Compiled 14 Dec 2026 · HNDL risk, beneficiaries and hardware security deep dive</div>
+<div class="sub">整理日期 2026-12-14（晚間更新）· 新增一週新聞、網通受惠族群與即時股價看板<br>Updated 14 Dec 2026 · Weekly news, networking beneficiaries and live price board</div>
 </header>
 
 <div class="controls">
@@ -74,8 +88,10 @@ mark{background:var(--accent);color:#06111f;border-radius:3px;padding:0 2px}
 
 <div class="tabs">
 <button class="tab active" data-target="overview">總覽 / Overview</button>
+<button class="tab" data-target="news">本週新聞 / Weekly News</button>
 <button class="tab" data-target="hndl">HNDL 風險 / HNDL Risk</button>
 <button class="tab" data-target="vendors">受惠廠商 / Vendors</button>
+<button class="tab" data-target="prices">股價看板 / Prices</button>
 <button class="tab" data-target="hardware">硬體安全晶片 / Hardware</button>
 <button class="tab" data-target="logic">投資邏輯 / Investment Logic</button>
 </div>
@@ -87,6 +103,7 @@ mark{background:var(--accent);color:#06111f;border-radius:3px;padding:0 2px}
 <div class="card"><h4>AI 加速破解風險</h4><div class="en">AI Accelerates Decryption Risk</div><p>AI 加速密碼分析，加上美國 NSA 敦促國安系統立即轉向新加密，PQC 遷移已從技術議題升格為法規驅動的剛性需求。</p></div>
 <div class="card"><h4>先竊取後解密已展開</h4><div class="en">HNDL Is Already Underway</div><p>攻擊者現在攔截並儲存加密資料，等量子電腦成熟後再解密。曝險窗口現在就已經打開。</p></div>
 <div class="card"><h4>硬體換機潮將啟動</h4><div class="en">Hardware Refresh Cycle Ahead</div><p>PQC 金鑰與簽章更長，帶動安全快閃、BMC、MCU 與 IP 升級，2027 年美國政府採購規範是關鍵時點。</p></div>
+<div class="card"><h4>本週新增網通族群</h4><div class="en">New Networking Beneficiaries</div><p>CNSA 2.0 帶動量子安全網路換機潮，智邦、啟碁、中磊、合勤控、普萊德、立端成為資安股之外的另一大受惠族群。</p></div>
 </div>
 <h3>威脅傳導鏈 / Threat Transmission Chain</h3>
 <div class="flow">
@@ -96,6 +113,29 @@ mark{background:var(--accent);color:#06111f;border-radius:3px;padding:0 2px}
 <div class="node"><b>供應鏈受惠</b>軟體、晶片、服務</div>
 </div>
 <div class="note">關鍵觀念：PQC 不是用「量子電腦」來加密，而是改用連量子電腦也難以破解的數學難題（晶格、多變數、雜湊）為基礎的新一代演算法。</div>
+</section>
+
+
+<!-- NEWS -->
+<section class="section" id="news">
+<h2>一週內 PQC 與資安類股新聞<small>ONE-WEEK PQC &amp; CYBERSECURITY NEWS UPDATE</small></h2>
+<p>過去一週（12 月 8 日至 14 日），PQC 題材從美股延燒至台股，主要催化劑是美國 NSA 加速推動「商用國家安全演算法套件 2.0」（CNSA 2.0），正式將 PQC 標準納入規範，帶動網通設備進入「量子安全網路」換機潮。</p>
+<div class="news-item"><span class="news-date">12/03</span><b>美股資安股大漲</b><br>NSA 於 12 月 2 日發布警示後，IonQ 漲 20.32%、Palo Alto Networks 漲 14.17%、CrowdStrike 漲 13.53%、Cloudflare 漲 13.23%、IBM 漲 8.71%。</div>
+<div class="news-item"><span class="news-date">12/08</span><b>資安 ETF 一個月強漲</b><br>First Trust 資安 ETF（CIBR）一個月漲約 23%，Global X 資安 ETF（BUG）漲約 34%。</div>
+<div class="news-item"><span class="news-date">12/04</span><b>Mizuho 上調目標價</b><br>點名 Palo Alto Networks 商機最明確，並看好 Cloudflare、CrowdStrike、Fortinet 直接受惠。Oppenheimer 與 TD Cowen 亦點名 Palo Alto、Fortinet、Check Point、Cloudflare。</div>
+<div class="news-item"><span class="news-date">12/08</span><b>大摩看好 PUF-PQC</b><br>預估 2030 年 PUF-PQC 市場規模上看 6 億美元，點名力旺為首選、目標價 3,330 元，信驊與新唐為潛在受惠者。</div>
+<div class="news-item"><span class="news-date">12/14</span><b>台股 PQC 概念股齊揚</b><br>力旺、普鴻、全景軟體、立端漲停，智邦、合勤控大漲 7%，啟碁、中磊漲 3 至 4%；中華資安、安碁資訊、叡揚、東捷資訊、資通、訊連、仁大資訊、其陽、創泓科技等多檔資安股漲停。</div>
+<div class="note">本週漲勢明顯由政策題材驅動，短線波動劇烈。資安股雖有 PQC 多年升級週期的長線支撐，但評價已偏高，實質訂單與營收貢獻仍需觀察 2027 年美國政府採購規範啟動後的 design win 與量產時程。</div>
+<h3>本週新增受惠名單 / Newly Added Beneficiaries</h3>
+<div class="tblwrap"><table>
+<thead><tr><th>類別 Category</th><th>新增廠商 New Names</th><th>受惠邏輯 Rationale</th></tr></thead>
+<tbody>
+<tr><td><strong>台灣網通／量子安全網路</strong><br>Taiwan Networking</td><td>智邦（2345）、啟碁（6285）、中磊（5388）、合勤控（3704）、普萊德（6263）、立端（6245）</td><td>CNSA 2.0 帶動量子安全網路架構革新與設備換機潮，網通廠卡位 PQC 設備商機。</td></tr>
+<tr><td><strong>台灣資安軟體與服務</strong><br>Taiwan Security Software</td><td>叡揚、東捷資訊、資通、訊連、仁大資訊、其陽、創泓科技</td><td>企業資安防護需求升高，PQC 導入帶動資安與資服需求，多檔漲停表態。</td></tr>
+<tr><td><strong>國際新興量子安全廠商</strong><br>Global Quantum-Safe</td><td>Arqit、SealSQ、BTQ Technologies</td><td>專注量子安全加密與 PQC 解決方案，被分析師列為專業型受惠者。</td></tr>
+<tr><td><strong>國際端點與資料保護</strong><br>Endpoint &amp; Data</td><td>SentinelOne、Rubrik、Okta</td><td>分析師認為仍有上行空間；Okta 受惠身分識別支出增加。</td></tr>
+<tr><td><strong>國際網通與雲端</strong><br>Networking &amp; Cloud</td><td>Cisco、Nokia、IBM、Google</td><td>被列為更廣泛的遷移受惠者，涵蓋網通、雲端與量子運算。</td></tr>
+</tbody></table></div>
 </section>
 
 <!-- HNDL -->
@@ -122,12 +162,13 @@ mark{background:var(--accent);color:#06111f;border-radius:3px;padding:0 2px}
 <table id="vendorTable">
 <thead><tr><th>環節 Segment</th><th>國際領導廠商 Global Leaders</th><th>台灣受惠廠商 Taiwan Players</th><th>受惠邏輯 Rationale</th></tr></thead>
 <tbody>
-<tr><td><strong>防火牆／網路安全</strong><br>Firewall &amp; Network Security</td><td>Palo Alto Networks、Fortinet、Check Point、Zscaler、Netskope</td><td>安碁資訊、中華資安</td><td>PQC 演算法更複雜、金鑰更長，需要更高算力，帶動新一代防火牆換機與安全訂閱服務。</td></tr>
-<tr><td><strong>雲端與邊緣</strong><br>Cloud &amp; Edge</td><td>Cloudflare、Akamai、CrowdStrike</td><td>—</td><td>大型雲端與 CDN 業者率先在 TLS 連線導入 PQC，搶占量子安全傳輸商機。</td></tr>
-<tr><td><strong>PQC 軟體與演算法</strong><br>PQC Software</td><td>Oracle（資料庫抗量子加密）、Thales（HSM 硬體安全模組）</td><td>普鴻資訊、全景軟體</td><td>演算法授權與合規認證是進入門檻，普鴻自研 PQC 已取得 NIST CAVP 認證。</td></tr>
+<tr><td><strong>防火牆／網路安全</strong><br>Firewall &amp; Network Security</td><td>Palo Alto Networks、Fortinet、Check Point、Cisco、Zscaler、Netskope</td><td>中華資安、安碁資訊</td><td>PQC 演算法更複雜、金鑰更長，需要更高算力，帶動新一代防火牆換機與安全訂閱服務。</td></tr>
+<tr><td><strong>雲端、端點與資料保護</strong><br>Cloud, Endpoint &amp; Data</td><td>Cloudflare、Akamai、CrowdStrike、SentinelOne、Rubrik、Okta</td><td>—</td><td>大型雲端與 CDN 業者率先在 TLS 連線導入 PQC；端點與資料保護廠商受惠身分識別與備份安全需求。</td></tr>
+<tr><td><strong>量子安全網路設備</strong><br>Quantum-Safe Networking</td><td>Nokia、Cisco</td><td>智邦（2345）、啟碁（6285）、中磊（5388）、合勤控（3704）、普萊德（6263）、立端（6245）</td><td>CNSA 2.0 帶動量子安全網路架構革新與設備換機潮，網通廠卡位 PQC 設備商機。</td></tr>
+<tr><td><strong>PQC 軟體與演算法</strong><br>PQC Software</td><td>Oracle、Thales、Arqit、SealSQ、BTQ Technologies</td><td>普鴻資訊、全景軟體、叡揚、東捷資訊、資通、訊連、仁大資訊、其陽、創泓科技</td><td>演算法授權與合規認證是進入門檻；企業盤點密碼資產與導入 PQC 帶動軟體與服務需求。</td></tr>
 <tr><td><strong>硬體安全／安全晶片</strong><br>Hardware Security</td><td>NXP 恩智浦、Infineon 英飛凌、Lattice 萊迪思、Rambus、PQShield</td><td>華邦電（2344）、新唐（4919）、力旺（3529）、晶心科（6533）、信驊（5274）</td><td>PQC 金鑰與簽章更長，增加運算、記憶體與頻寬需求，帶動安全快閃、BMC、MCU 與 IP 升級。</td></tr>
 <tr><td><strong>系統整合與資安服務</strong><br>SI &amp; Services</td><td>—</td><td>精誠、零壹、邁達特、偉康科技</td><td>協助企業盤點密碼資產、規劃遷移與部署 PQC 方案，賺取導入與顧問服務財。</td></tr>
-<tr><td><strong>量子運算</strong><br>Quantum Computing</td><td>IonQ、Rigetti、D-Wave、Infleqtion</td><td>—</td><td>量子硬體本身是 PQC 威脅的來源，同時也是量子安全生態系的一環。</td></tr>
+<tr><td><strong>量子運算</strong><br>Quantum Computing</td><td>IonQ、IBM、Rigetti、D-Wave、Infleqtion</td><td>—</td><td>量子硬體本身是 PQC 威脅的來源，同時也是量子安全生態系的一環。</td></tr>
 </tbody>
 </table>
 </div>
@@ -157,6 +198,15 @@ mark{background:var(--accent);color:#06111f;border-radius:3px;padding:0 2px}
 <div class="note">硬體 IP 屬於「設計導入先行、量產版稅後到」的模式：力旺、晶心科需等客戶晶片實際量產才會轉為權利金；華邦、新唐的換機需求則要等 2027 年美國政府採購規範啟動後才會明顯放量。</div>
 </section>
 
+
+<!-- PRICES -->
+<section class="section" id="prices">
+<h2>最新股價看板<small>LATEST STOCK PRICE BOARD</small></h2>
+<p>以下為 2026 年 12 月 14 日收盤或最近交易時段報價，資料來自 Perplexity Finance 即時報價工具。點擊任一卡片可直接前往對應的股價來源頁面。</p>
+<div class="grid"><a class="price-card" href="https://www.perplexity.ai/finance/2344.TW" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">華邦電</div><div class="price-ticker">Winbond · 2344.TW</div></div></div><div class="price-val">96.40 <span style="font-size:.7rem;color:var(--muted)">TWD</span></div><div class="price-chg down">-4.55%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/4919.TW" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">新唐</div><div class="price-ticker">Nuvoton · 4919.TW</div></div></div><div class="price-val">96.00 <span style="font-size:.7rem;color:var(--muted)">TWD</span></div><div class="price-chg up">+2.13%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/3529.TWO" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">力旺</div><div class="price-ticker">eMemory · 3529.TWO</div></div></div><div class="price-val">3,400 <span style="font-size:.7rem;color:var(--muted)">TWD</span></div><div class="price-chg up">+9.85%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/6533.TW" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">晶心科</div><div class="price-ticker">Andes · 6533.TW</div></div></div><div class="price-val">208.50 <span style="font-size:.7rem;color:var(--muted)">TWD</span></div><div class="price-chg up">+0.97%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/5274.TWO" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">信驊</div><div class="price-ticker">ASPEED · 5274.TWO</div></div></div><div class="price-val">11,025 <span style="font-size:.7rem;color:var(--muted)">TWD</span></div><div class="price-chg up">+2.80%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/2345.TW" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">智邦</div><div class="price-ticker">Accton · 2345.TW</div></div></div><div class="price-val">1,655 <span style="font-size:.7rem;color:var(--muted)">TWD</span></div><div class="price-chg up">+7.82%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/6285.TW" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">啟碁</div><div class="price-ticker">WNC · 6285.TW</div></div></div><div class="price-val">204.50 <span style="font-size:.7rem;color:var(--muted)">TWD</span></div><div class="price-chg up">+3.28%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/5388.TW" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">中磊</div><div class="price-ticker">Sercomm · 5388.TW</div></div></div><div class="price-val">72.00 <span style="font-size:.7rem;color:var(--muted)">TWD</span></div><div class="price-chg up">+4.05%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/3704.TW" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">合勤控</div><div class="price-ticker">Zyxel · 3704.TW</div></div></div><div class="price-val">43.20 <span style="font-size:.7rem;color:var(--muted)">TWD</span></div><div class="price-chg up">+7.46%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/6263.TWO" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">普萊德</div><div class="price-ticker">Planet · 6263.TWO</div></div></div><div class="price-val">171.00 <span style="font-size:.7rem;color:var(--muted)">TWD</span></div><div class="price-chg up">+6.54%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/6245.TWO" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">立端</div><div class="price-ticker">Lanner · 6245.TWO</div></div></div><div class="price-val">122.50 <span style="font-size:.7rem;color:var(--muted)">TWD</span></div><div class="price-chg up">+9.87%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/6690.TWO" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">安碁資訊</div><div class="price-ticker">Acer Cyber · 6690.TWO</div></div></div><div class="price-val">327.50 <span style="font-size:.7rem;color:var(--muted)">TWD</span></div><div class="price-chg up">+9.90%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/PANW" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">Palo Alto</div><div class="price-ticker">PANW · PANW</div></div></div><div class="price-val">439.82 <span style="font-size:.7rem;color:var(--muted)">USD</span></div><div class="price-chg up">+0.16%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/FTNT" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">Fortinet</div><div class="price-ticker">FTNT · FTNT</div></div></div><div class="price-val">173.11 <span style="font-size:.7rem;color:var(--muted)">USD</span></div><div class="price-chg up">+1.00%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/CHKP" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">Check Point</div><div class="price-ticker">CHKP · CHKP</div></div></div><div class="price-val">170.31 <span style="font-size:.7rem;color:var(--muted)">USD</span></div><div class="price-chg down">-0.49%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/CSCO" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">Cisco</div><div class="price-ticker">CSCO · CSCO</div></div></div><div class="price-val">117.58 <span style="font-size:.7rem;color:var(--muted)">USD</span></div><div class="price-chg up">+1.29%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/NET" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">Cloudflare</div><div class="price-ticker">NET · NET</div></div></div><div class="price-val">309.43 <span style="font-size:.7rem;color:var(--muted)">USD</span></div><div class="price-chg down">-6.48%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/CRWD" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">CrowdStrike</div><div class="price-ticker">CRWD · CRWD</div></div></div><div class="price-val">231.40 <span style="font-size:.7rem;color:var(--muted)">USD</span></div><div class="price-chg down">-1.35%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/ZS" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">Zscaler</div><div class="price-ticker">ZS · ZS</div></div></div><div class="price-val">257.98 <span style="font-size:.7rem;color:var(--muted)">USD</span></div><div class="price-chg down">-1.66%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/S" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">SentinelOne</div><div class="price-ticker">S · S</div></div></div><div class="price-val">31.07 <span style="font-size:.7rem;color:var(--muted)">USD</span></div><div class="price-chg down">-2.66%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/RBRK" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">Rubrik</div><div class="price-ticker">RBRK · RBRK</div></div></div><div class="price-val">104.25 <span style="font-size:.7rem;color:var(--muted)">USD</span></div><div class="price-chg down">-0.87%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/OKTA" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">Okta</div><div class="price-ticker">OKTA · OKTA</div></div></div><div class="price-val">195.50 <span style="font-size:.7rem;color:var(--muted)">USD</span></div><div class="price-chg down">-0.40%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/IBM" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">IBM</div><div class="price-ticker">IBM · IBM</div></div></div><div class="price-val">275.30 <span style="font-size:.7rem;color:var(--muted)">USD</span></div><div class="price-chg down">-1.11%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/NOK" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">Nokia</div><div class="price-ticker">NOK · NOK</div></div></div><div class="price-val">7.47 <span style="font-size:.7rem;color:var(--muted)">USD</span></div><div class="price-chg down">-0.93%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/IONQ" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">IonQ</div><div class="price-ticker">IONQ · IONQ</div></div></div><div class="price-val">29.00 <span style="font-size:.7rem;color:var(--muted)">USD</span></div><div class="price-chg down">-3.40%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/GOOGL" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">Alphabet</div><div class="price-ticker">GOOGL · GOOGL</div></div></div><div class="price-val">268.85 <span style="font-size:.7rem;color:var(--muted)">USD</span></div><div class="price-chg down">-1.15%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/NXPI" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">NXP</div><div class="price-ticker">NXPI · NXPI</div></div></div><div class="price-val">252.00 <span style="font-size:.7rem;color:var(--muted)">USD</span></div><div class="price-chg up">+0.29%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/LSCC" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">Lattice</div><div class="price-ticker">LSCC · LSCC</div></div></div><div class="price-val">149.03 <span style="font-size:.7rem;color:var(--muted)">USD</span></div><div class="price-chg up">+8.98%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a><a class="price-card" href="https://www.perplexity.ai/finance/RMBS" target="_blank" rel="noopener"><div class="price-top"><div><div class="price-name">Rambus</div><div class="price-ticker">RMBS · RMBS</div></div></div><div class="price-val">82.71 <span style="font-size:.7rem;color:var(--muted)">USD</span></div><div class="price-chg up">+6.20%</div><span class="price-src">資料來源 / Source: Perplexity Finance ↗</span></a></div>
+<div class="note">價格與漲跌幅僅供參考，台股為 12 月 14 日收盤價，美股為 12 月 11 日收盤或盤前報價。投資有風險，決策前請自行評估或諮詢專業人士。</div>
+</section>
+
 <!-- LOGIC -->
 <section class="section" id="logic">
 <h2>投資邏輯與觀察重點<small>INVESTMENT LOGIC &amp; WATCHPOINTS</small></h2>
@@ -169,7 +219,7 @@ mark{background:var(--accent);color:#06111f;border-radius:3px;padding:0 2px}
 <div class="note">本回顧僅整理產業趨勢與公開資訊，不構成任何投資建議。投資有風險，決策前請自行評估或諮詢專業人士。</div>
 </section>
 
-<footer>PQC Security Landscape Review · 中英對照整理 · 2026-12-14</footer>
+<footer>PQC Security Landscape Review · 中英對照整理 · 2026-12-14 晚間更新</footer>
 </div>
 
 <script>
