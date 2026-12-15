@@ -82,6 +82,21 @@ td strong{color:#fff}
 .takeaway-actions button{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06111f;font-weight:700;border:none}
 .takeaway-actions button:hover{opacity:.9;color:#06111f}
 .updated{font-size:.75rem;color:var(--muted)}
+
+.chain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+@media(max-width:760px){.chain-grid{grid-template-columns:1fr}}
+.chain-card{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
+.chain-card:hover{border-color:var(--accent)}
+.stage{display:inline-block;font-size:.7rem;letter-spacing:1px;text-transform:uppercase;padding:2px 10px;border-radius:999px;margin-bottom:8px;font-weight:700}
+.stage.up{background:rgba(79,209,197,.12);color:var(--accent);border:1px solid rgba(79,209,197,.35)}
+.stage.mid{background:rgba(124,156,255,.12);color:var(--accent2);border:1px solid rgba(124,156,255,.35)}
+.stage.down{background:rgba(246,173,85,.12);color:var(--warn);border:1px solid rgba(246,173,85,.35)}
+.chain-card h4{font-size:1.02rem;margin-bottom:3px}
+.chain-card .en{color:var(--accent2);font-size:.78rem;margin-bottom:10px}
+.chain-card ul{margin:8px 0 0 18px;color:#cfd9ea;font-size:.87rem}
+.chain-card li{margin-bottom:5px}
+.stock-tags{margin:0 0 8px}
+.stock-tags span{display:inline-block;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:8px;padding:2px 9px;font-size:.76rem;margin:2px 4px 2px 0;color:#dbe6f5}
 footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem;text-align:center}
 .nores{text-align:center;color:var(--muted);padding:36px 0;display:none}
 mark{background:var(--accent);color:#06111f;border-radius:3px;padding:0 2px}
@@ -92,7 +107,7 @@ mark{background:var(--accent);color:#06111f;border-radius:3px;padding:0 2px}
 <div class="wrap">
 <header>
 <h1>PQC 時代資安商機回顧_by BSD<span>POST-QUANTUM CRYPTOGRAPHY · SECURITY LANDSCAPE REVIEW</span></h1>
-<div class="sub">整理日期 2026-12-14（晚間更新）· 新增一週新聞、網通受惠族群與即時股價看板<br>Updated 14 Dec 2026 · Weekly news, networking beneficiaries and live price board</div>
+<div class="sub">整理日期 2026-12-15 · 已納入供應鏈分工審閱、修正意見與補充名單<br>Updated 15 Dec 2026 · Supply-chain review, corrections and additional names included</div>
 </header>
 
 <div class="controls">
@@ -104,8 +119,9 @@ mark{background:var(--accent);color:#06111f;border-radius:3px;padding:0 2px}
 <div class="tabs">
 <button class="tab active" data-target="overview">總覽 / Overview</button>
 <button class="tab" data-target="news">本週新聞 / Weekly News</button>
+<button class="tab" data-target="review">審閱意見 / Review</button>
 <button class="tab" data-target="hndl">HNDL 風險 / HNDL Risk</button>
-<button class="tab" data-target="vendors">受惠廠商 / Vendors</button>
+<button class="tab" data-target="vendors">產業分工 / Value Chain</button>
 <button class="tab" data-target="prices">股價看板 / Prices</button>
 <button class="tab" data-target="hardware">硬體安全晶片 / Hardware</button>
 <button class="tab" data-target="logic">投資邏輯 / Investment Logic</button>
@@ -173,6 +189,44 @@ mark{background:var(--accent);color:#06111f;border-radius:3px;padding:0 2px}
 </tbody></table></div>
 </section>
 
+
+<!-- REVIEW -->
+<section class="section" id="review">
+<h2>資訊審閱與修正補充<small>REVIEW NOTES, CORRECTIONS &amp; ADDITIONS</small></h2>
+<p>本頁已納入最新一輪供應鏈分工審閱意見。整體架構清楚、產業分工合理，且與本週新聞報導高度一致；以下整理已驗證重點、建議修正與補充名單。</p>
+
+<h3>已驗證的重點 / Verified Points</h3>
+<div class="news-item"><b>九大科技巨頭聯名支持</b><br>蘋果、亞馬遜、Google、微軟、甲骨文、Meta、Anthropic、Cloudflare、OpenAI 共九家獨立法人，隨後發表聯合聲明支持 NSA 的 PQC 指引。</div>
+<div class="news-item"><b>中華資安創歷史新高</b><br>中華資安（7765）12 月 14 日攻上漲停 457.5 元，股價與市值雙創歷史新高；中華電信持股 56.68%，當日收 169 元亦創新高。</div>
+<div class="news-item"><b>PQC 族群齊揚</b><br>力旺、立端、普鴻、全景軟體同步漲停；達發、新唐、信驊、合勤控、瑞昱大漲 3% 至 6% 以上。</div>
+<div class="news-item"><b>資安漲勢擴散至資服股</b><br>叡揚、資通、其陽、奧義賽博-KY創、安碁資訊、創泓科技、偉康科技、凌網、東捷資訊、關貿、大綜等齊飆漲停。</div>
+<div class="news-item"><b>全球資安指數強漲</b><br>今年以來納斯達克 ISE 全球網路資安指數大漲 68.44%，顯示全球資金對資安板塊評價明顯提升。</div>
+
+<h3>建議修正與補充 / Corrections</h3>
+<div class="tblwrap"><table>
+<thead><tr><th>項目 Item</th><th>審閱意見 Comment</th></tr></thead>
+<tbody>
+<tr><td><strong>啟碁、中磊缺代號</strong></td><td>已補上啟碁（6285）、中磊（5388），讓表格可直接對應交易代號。</td></tr>
+<tr><td><strong>瑞昱、達發的定位</strong></td><td>兩者屬於「PQC 題材連動」，而非已明確導入 PQC 的核心受惠者。新聞僅顯示其因題材激勵大漲 3% 至 6%，已加註「題材連動」避免過度延伸。</td></tr>
+<tr><td><strong>中華資安 2027 Q1 WAF</strong></td><td>此為公司規劃，未在本次查證的兩篇報導中出現，已標註「公司規劃」並建議附原始來源。</td></tr>
+<tr><td><strong>奧義賽博代號</strong></td><td>報導以「奧義賽博-KY創」呈現，掛牌身分較特殊，建議確認代號 7823 與交易市場別後再標示。</td></tr>
+<tr><td><strong>泛資安股範圍</strong></td><td>報導將安全監控、資訊軟體服務都納入資安股。已區分「純 PQC」與「泛資安題材」，避免讀者混淆受惠程度。</td></tr>
+</tbody></table></div>
+
+<h3>建議新增的觀察名單 / Additional Names</h3>
+<div class="tblwrap"><table>
+<thead><tr><th>類別 Category</th><th>新增 Suggested Additions</th><th>理由 Rationale</th></tr></thead>
+<tbody>
+<tr><td><strong>電信母體</strong><br>Telecom Parent</td><td>中華電（2412）</td><td>持有中華資安 56.68%，資安子公司創高帶動「母以子貴」題材。</td></tr>
+<tr><td><strong>泛資安監控與軟體</strong><br>Broad Security Software</td><td>華電網、其陽、大綜、伊雲谷、凌網、杭特、倍力、神準</td><td>12 月 14 日隨資安題材齊揚，屬需求外溢受惠者，非純 PQC 核心。</td></tr>
+<tr><td><strong>系統整合與代理</strong><br>SI &amp; Resellers</td><td>邁達特（6112）、精誠（6214）、零壹（3029）</td><td>兼具資安與 PQC 雙重題材，協助企業導入零信任與加密遷移。</td></tr>
+</tbody></table></div>
+
+<h3>產業受惠順序審閱 / Beneficiary Sequence Review</h3>
+<p>「短期服務與顧問先行、中長期硬體換機與晶片放量」的邏輯合理，也與本週資金流向吻合。短期由中華資安、全景軟體、普鴻等具備顧問與金融加密能力的廠商先進入 POC；中長期則隨美國 2027 年 CNSA 2.0 採購規範上路，由智邦、立端等網通設備廠與力旺、信驊等晶片 IP 廠承接硬體換機與權利金成長。</p>
+<div class="note">台股此波多屬「題材性」上漲。萬寶投顧董事長朱成志指出，美國是較純的資安股，台股則多為題材性，層次不同；中華資安與力旺因股本小、籌碼集中，股價彈性較大。因此受惠順序宜搭配實際訂單、POC 轉合約與營收認列時程來驗證，而非只看單日漲停。</div>
+</section>
+
 <!-- HNDL -->
 <section class="section" id="hndl">
 <h2>先竊取後解密（HNDL）風險<small>HARVEST NOW, DECRYPT LATER</small></h2>
@@ -187,29 +241,90 @@ mark{background:var(--accent);color:#06111f;border-radius:3px;padding:0 2px}
 <div class="note">Deloitte 調查顯示，接近一半的資安專業人士認為自己有可能成為 HNDL 攻擊的目標。</div>
 </section>
 
+
 <!-- VENDORS -->
 <section class="section" id="vendors">
-<h2>受惠廠商中英對照清單<small>BILINGUAL BENEFICIARY LIST</small></h2>
-<div class="badge-row">
-<span class="pill">防火牆 Firewall</span><span class="pill blue">雲端 Edge</span><span class="pill">PQC 軟體 Software</span><span class="pill blue">硬體晶片 Hardware</span><span class="pill">系統整合 SI</span><span class="pill blue">量子運算 Quantum</span>
+<h2>台股資安與 PQC 概念股業務分工總覽<small>TAIWAN SECURITY &amp; PQC VALUE CHAIN</small></h2>
+<p>台灣廠商在資安與 PQC 領域具有明確的上下游分工，主要可分為上游晶片與矽智財（IP）、中游網通與加密硬體設備、下游純資安服務與系統整合四大區塊。以下依產業位置整理代表個股、核心技術與 PQC 切入點。</p>
+
+<div class="chain-grid">
+<div class="chain-card">
+<span class="stage up">上游 UPSTREAM</span>
+<h4>晶片安全與矽智財（IP）</h4>
+<div class="en">Chip Security &amp; Semiconductor IP</div>
+<div class="stock-tags"><span>力旺 3529</span><span>信驊 5274</span><span>新唐 4919</span><span>瑞昱 2379</span><span>達發 6526</span></div>
+<ul>
+<li><strong>力旺：</strong>提供晶片底層的物理不可仿製（PUF）安全 IP 與硬體信任根，協助晶片導入抗量子演算法加速與安全金鑰儲存。</li>
+<li><strong>信驊／新唐：</strong>在伺服器遠端管理晶片（BMC）與安全微控制器（MCU）中整合安全啟動（Secure Boot）與硬體加密模組。</li>
+<li><strong>瑞昱／達發：</strong>將 PQC 安全機制整合進新一代高速網通晶片與 50G-PON 閘道器平台。</li>
+</ul>
 </div>
+
+<div class="chain-card">
+<span class="stage mid">中游 MIDSTREAM</span>
+<h4>金融加密與網通設備</h4>
+<div class="en">Financial Encryption &amp; Networking Equipment</div>
+<div class="stock-tags"><span>普鴻 6590</span><span>立端 6245</span><span>智邦 2345</span><span>合勤控 3704</span><span>啟碁 6285</span><span>中磊 5388</span></div>
+<ul>
+<li><strong>普鴻：</strong>專精金融加密設備（HSM 亂碼化設備），已完成金融場域 PQC 實證並獲客戶下單。</li>
+<li><strong>立端／合勤控：</strong>主力為網路安全閘道器、防火牆與工業資安硬體，受惠政府與企業汰換不支援 PQC 的舊型設備。</li>
+<li><strong>智邦／啟碁／中磊：</strong>隨美國 2027 年網通新採購規範上路，在 AI 資料中心高階交換器、企業無線 AP 與寬頻閘道器導入 PQC 加密。</li>
+</ul>
+</div>
+
+<div class="chain-card">
+<span class="stage down">下游 DOWNSTREAM</span>
+<h4>純資安服務與軟體研發</h4>
+<div class="en">Pure Security Services &amp; Software</div>
+<div class="stock-tags"><span>中華資安 7765</span><span>安碁資訊 6690</span><span>全景軟體 8272</span><span>奧義賽博 7823</span></div>
+<ul>
+<li><strong>中華資安：</strong>台灣規模最大的純資安服務商，提供紅藍軍演練、PQC 遷移顧問服務，並規劃於 2027 年 Q1 推出支援 PQC 的網站應用程式防火牆（WAF）防護。</li>
+<li><strong>安碁資訊：</strong>專注資安監控中心（SOC）委外與事件應變，受惠 AI 駭客攻擊增加帶動企業日常防禦需求。</li>
+<li><strong>全景軟體：</strong>聚焦零信任身分認證與電子簽章，已完成無密碼登入系統與後量子簽章的整合實測。</li>
+</ul>
+</div>
+
+<div class="chain-card">
+<span class="stage down">下游 DOWNSTREAM</span>
+<h4>系統整合與資安代理</h4>
+<div class="en">System Integration &amp; Security Resellers</div>
+<div class="stock-tags"><span>零壹 3029</span><span>精誠 6214</span><span>創泓科技 7714</span><span>邁達特 6112</span><span>資通 2471</span></div>
+<ul>
+<li><strong>零壹／邁達特／創泓科技：</strong>代理國際資安軟硬體大廠（如美股資安三本柱產品），協助台灣企業規劃零信任架構、雲端安全與 AI 資安系統建置。</li>
+<li><strong>精誠／資通：</strong>大型資訊系統整合商（SI），協助金融業與政府機關進行既有核心系統的資安強化與加密演算法遷移專案。</li>
+</ul>
+</div>
+</div>
+
+<h3>代表個股明細 / Representative Stocks</h3>
 <div class="tblwrap">
 <table id="vendorTable">
-<thead><tr><th>環節 Segment</th><th>國際領導廠商 Global Leaders</th><th>台灣受惠廠商 Taiwan Players</th><th>受惠邏輯 Rationale</th></tr></thead>
+<thead><tr><th>產業位置</th><th>業務分工領域</th><th>代表個股（代號）</th><th>核心技術與 PQC 切入點</th></tr></thead>
 <tbody>
-<tr><td><strong>防火牆／網路安全</strong><br>Firewall &amp; Network Security</td><td>Palo Alto Networks、Fortinet、Check Point、Cisco、Zscaler、Netskope</td><td>中華資安、安碁資訊</td><td>PQC 演算法更複雜、金鑰更長，需要更高算力，帶動新一代防火牆換機與安全訂閱服務。</td></tr>
-<tr><td><strong>雲端、端點與資料保護</strong><br>Cloud, Endpoint &amp; Data</td><td>Cloudflare、Akamai、CrowdStrike、SentinelOne、Rubrik、Okta</td><td>—</td><td>大型雲端與 CDN 業者率先在 TLS 連線導入 PQC；端點與資料保護廠商受惠身分識別與備份安全需求。</td></tr>
-<tr><td><strong>量子安全網路設備</strong><br>Quantum-Safe Networking</td><td>Nokia、Cisco</td><td>智邦（2345）、啟碁（6285）、中磊（5388）、合勤控（3704）、普萊德（6263）、立端（6245）</td><td>CNSA 2.0 帶動量子安全網路架構革新與設備換機潮，網通廠卡位 PQC 設備商機。</td></tr>
-<tr><td><strong>PQC 軟體與演算法</strong><br>PQC Software</td><td>Oracle、Thales、Arqit、SealSQ、BTQ Technologies</td><td>普鴻資訊、全景軟體、叡揚、東捷資訊、資通、訊連、仁大資訊、其陽、創泓科技</td><td>演算法授權與合規認證是進入門檻；企業盤點密碼資產與導入 PQC 帶動軟體與服務需求。</td></tr>
-<tr><td><strong>硬體安全／安全晶片</strong><br>Hardware Security</td><td>NXP 恩智浦、Infineon 英飛凌、Lattice 萊迪思、Rambus、PQShield</td><td>華邦電（2344）、新唐（4919）、力旺（3529）、晶心科（6533）、信驊（5274）</td><td>PQC 金鑰與簽章更長，增加運算、記憶體與頻寬需求，帶動安全快閃、BMC、MCU 與 IP 升級。</td></tr>
-<tr><td><strong>系統整合與資安服務</strong><br>SI &amp; Services</td><td>—</td><td>精誠、零壹、邁達特、偉康科技</td><td>協助企業盤點密碼資產、規劃遷移與部署 PQC 方案，賺取導入與顧問服務財。</td></tr>
-<tr><td><strong>量子運算</strong><br>Quantum Computing</td><td>IonQ、IBM、Rigetti、D-Wave、Infleqtion</td><td>—</td><td>量子硬體本身是 PQC 威脅的來源，同時也是量子安全生態系的一環。</td></tr>
+<tr><td><strong>上游</strong></td><td>晶片安全與矽智財（IP）</td><td>力旺（3529）、信驊（5274）、新唐（4919）、瑞昱（2379）、達發（6526）</td><td>PUF 安全 IP、硬體信任根、BMC／MCU 安全啟動、高速網通晶片與 50G-PON 閘道器 PQC 整合。瑞昱、達發屬題材連動。</td></tr>
+<tr><td><strong>中游</strong></td><td>金融加密與網通設備</td><td>普鴻（6590）、立端（6245）、智邦（2345）、合勤控（3704）、啟碁（6285）、中磊（5388）</td><td>金融 HSM 亂碼化設備、網路安全閘道器、防火牆、工業資安硬體、AI 資料中心交換器與寬頻閘道器 PQC 加密。</td></tr>
+<tr><td><strong>下游</strong></td><td>純資安服務與軟體研發</td><td>中華資安（7765）、安碁資訊（6690）、全景軟體（8272）、奧義賽博（7823）</td><td>PQC 遷移顧問、紅藍軍演練、SOC 委外、零信任身分認證、後量子簽章與 WAF 防護。</td></tr>
+<tr><td><strong>下游</strong></td><td>系統整合與資安代理</td><td>零壹（3029）、精誠（6214）、創泓科技（7714）、邁達特（6112）、資通（2471）</td><td>代理國際資安產品、零信任架構規劃、雲端與 AI 資安建置、金融與政府核心系統加密遷移。</td></tr>
 </tbody>
 </table>
 </div>
 <div class="nores" id="noVendor">找不到符合的廠商，請嘗試其他關鍵字。 / No matching vendors. Try another keyword.</div>
+
+<h3>國際對照 / Global Reference</h3>
+<div class="tblwrap">
+<table>
+<thead><tr><th>環節 Segment</th><th>國際領導廠商 Global Leaders</th></tr></thead>
+<tbody>
+<tr><td>防火牆／網路安全 Firewall &amp; Network Security</td><td>Palo Alto Networks、Fortinet、Check Point、Cisco、Zscaler、Netskope</td></tr>
+<tr><td>雲端、端點與資料保護 Cloud, Endpoint &amp; Data</td><td>Cloudflare、Akamai、CrowdStrike、SentinelOne、Rubrik、Okta</td></tr>
+<tr><td>量子安全網路設備 Quantum-Safe Networking</td><td>Nokia、Cisco</td></tr>
+<tr><td>PQC 軟體與演算法 PQC Software</td><td>Oracle、Thales、Arqit、SealSQ、BTQ Technologies</td></tr>
+<tr><td>硬體安全 Hardware Security</td><td>NXP、Infineon、Lattice、Rambus、PQShield</td></tr>
+<tr><td>量子運算 Quantum Computing</td><td>IonQ、IBM、Rigetti、D-Wave、Infleqtion</td></tr>
+</tbody></table></div>
 </section>
 
+<!-- HARDWARE -->
 <!-- HARDWARE -->
 <section class="section" id="hardware">
 <h2>硬體安全晶片深入分析<small>DEEP DIVE: HARDWARE SECURITY CHIPS</small></h2>
@@ -245,6 +360,22 @@ mark{background:var(--accent);color:#06111f;border-radius:3px;padding:0 2px}
 <!-- LOGIC -->
 <section class="section" id="logic">
 <h2>投資邏輯與觀察重點<small>INVESTMENT LOGIC &amp; WATCHPOINTS</small></h2>
+<h3>產業受惠順序與觀察重點 / Beneficiary Sequence</h3>
+<div class="chain-grid">
+<div class="chain-card">
+<span class="stage up">短期 SHORT TERM</span>
+<h4>服務與顧問先行</h4>
+<div class="en">Services &amp; Consulting First</div>
+<p style="font-size:.9rem;color:#cfd9ea;margin:0">企業與金融機構在升級加密系統前，必須先盤點現有數位憑證與高風險系統。因此如中華資安、全景軟體、普鴻等具備資安顧問、身分驗證與金融加密導入能力的廠商，最先進入概念驗證（POC）與試辦合約階段。</p>
+</div>
+<div class="chain-card">
+<span class="stage mid">中長期 MEDIUM–LONG TERM</span>
+<h4>硬體換機與晶片放量</h4>
+<div class="en">Hardware Refresh &amp; Chip Ramp</div>
+<p style="font-size:.9rem;color:#cfd9ea;margin:0">後量子密碼的金鑰與簽章資料量較傳統架構大幅增加，既有防火牆、交換器與晶片算力可能不敷使用。隨美國 NSA 規定 2027 年起新採購設備須符合 CNSA 2.0 標準，網通設備廠（智邦、立端）與晶片 IP 廠（力旺、信驊）將在 2027 至 2030 年間迎來結構性的硬體換機與權利金成長。</p>
+</div>
+</div>
+<h3>投資觀察步驟 / Watchpoints</h3>
 <div class="steps">
 <div class="step"><b>題材先行，訂單後到</b>PQC 軟體需等客戶實際採購、硬體 IP 需等客戶晶片量產才轉為權利金，資安服務商多數訂單也尚未到手。</div>
 <div class="step"><b>法規時程是關鍵</b>2027 年美國政府採購規範與英特爾 2030 年 PQC 合規標準，是硬體換機潮放量的兩個重要時點。</div>
